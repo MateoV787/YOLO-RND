@@ -19,7 +19,7 @@ os.makedirs(ruta, exist_ok=True)
 !pip install roboflow
 
 from roboflow import Roboflow
-rf = Roboflow(api_key="a4zXPP1kOF4mzVPHnZ4i")
+rf = Roboflow(api_key="")
 project = rf.workspace("ndulos-de-frijol").project("dataset-of-bean-root-nodules")
 version = project.version(5)
 dataset = version.download("yolov8")
