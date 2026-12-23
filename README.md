@@ -1,45 +1,52 @@
-# Benchmarking YOLO-based deep learning models for Automated Detection of Root Nodules in Hybrid Bean (Phaseolus vulgaris L.) var. ICA Quimbaya
+# Benchmarking YOLO-based deep learning models for automated detection of root nodules in common bean (Phaseolus vulgaris L.) var. ICA Quimbaya
 
 This project implements convolutional neural network (CNN)-based object detection models from the YOLO family for the automated detection and 
 counting of root nodules in the ICA Quimbaya hybrid common bean variety. The study evaluates and compares three YOLO architectures: YOLOv8n, 
-YOLO11, and YOLO26, considering their detection accuracy, computational efficiency, and inference performance. The objective is to assess 
+YOLO11n, and YOLO26n, considering their detection accuracy, computational efficiency, and inference performance. The objective is to assess 
 their suitability for automated root nodule phenotyping and real-time object detection applications in agricultural systems.
- 
-<img width="996" height="650" alt="image" src="https://github.com/user-attachments/assets/8d9e0adf-a869-4091-8803-68fe163ce0bc" />
 
-<img width="828" height="539" alt="image" src="https://github.com/user-attachments/assets/21e7e460-b430-4126-a323-d4ffadc04128" />
+<img width="1609" height="1051" alt="image" src="https://github.com/user-attachments/assets/27ba4750-5d69-4429-a15a-e7ee12c8a6a4" />
+<img width="1500" height="973" alt="image" src="https://github.com/user-attachments/assets/93ca1e02-704f-4b60-9fc6-1b41b334d2d3" />
+<img width="1499" height="914" alt="image" src="https://github.com/user-attachments/assets/dd057d2d-7713-4997-a657-eaccde601327" />
 
-<img width="938" height="573" alt="image" src="https://github.com/user-attachments/assets/77ed99e2-29f5-45d1-8eb5-274fe25c3cdd" />
 
-### Figure 1. (A) YOLOv8 architecture, (B) YOLOv11 architecture, and YOLO26 network architecture.
+### Figure 1. Network architectures of (A) YOLOv8n, (B) YOLO11n, and (C) YOLO26n.
 
-### Table 1. Taxonomy of architectural innovations in YOLOv8, YOLOv11, YOLO26.
-<img width="1132" height="591" alt="image" src="https://github.com/user-attachments/assets/998a2dd4-3b12-45cf-ad39-7fa4b693cffa" />
 
-## Model Training (YOLOv8n, YOLO11, YOLO26)
-The original root nodule image dataset was constructed and comprised a total of 1,000 images. The dataset was divided into training (800 images),
-validation (100 images), and test (100 images) using an 8:1:1 ratio. Manual annotation of the root nodules was performed using the commercial
-Roboflow platform (Dataset of bean, 2026). Root nodules were delineated using circular regions of interest, while the root system itself was
-excluded from the annotations. All images were acquired at an original resolution of 4032 × 3024 pixels and were subsequently resized according
-to the input requirements of each YOLO architecture and stored in JPG format.
-Following dataset preparation, the object detection models were developed using the annotated image dataset. The Google Colab environment was
-configured to implement and train three YOLO-based architectures: YOLOv8n, YOLO11, and YOLO26. All models were trained under identical experimental
-conditions to ensure a fair comparison among architectures. To promote methodological consistency, transparency, and reproducibility, the main 
-training hyperparameters were kept constant across all experiments, including a learning rate of 0.01, a batch size of 16, and an initial training 
-schedule of 50 epochs. During the training process, weight files were generated corresponding to the optimized parameters of each model. 
-Table 2 presents a comparative summary of the YOLOv8n, YOLO11, and YOLO26 variants, including input size, number of layers, number of parameters,
-and GFLOPs, thereby providing an overview of their architectural complexity.
+### Table 1. Taxonomy of architectural innovations in YOLOv8, YOLOv11n, YOLO26n.
 
-### Table 2. Computational complexity of the YOLOv8n, YOLO11, and YOLO26 models
-<img width="1096" height="228" alt="image" src="https://github.com/user-attachments/assets/3f184281-0396-42b6-b143-094db967a931" />
+<img width="1421" height="730" alt="image" src="https://github.com/user-attachments/assets/01fdcf2d-a8b9-4286-ada1-51cc020b5ea8" />
 
-The comparative performance of the evaluated architectures is presented below. The analysis includes metrics related to detection accuracy,
-computational efficiency, and real-time inference capability, allowing a comprehensive assessment of the performance of YOLOv8n, YOLO11, and
-YOLO26 for root nodule identification in the ICA Quimbaya hybrid variety.
 
-### Table 3. Comparative Performance of the Evaluated YOLO Architectures: YOLOv8n, YOLO11, and YOLO26.
+## Model Training (YOLOv8n, YOLO11n, YOLO26n)
 
-<img width="1109" height="254" alt="image" src="https://github.com/user-attachments/assets/1550a394-3c07-4f61-896f-a584555e9daf" />
+Following image acquisition, the dataset was compiled and prepared for model development and evaluation. Blurred images and images of roots without visible nodules were excluded from the training and validation subsets, in accordance with the study's objective of detecting and locating root nodules. However, images without visible nodules were retained in the independent test subset to assess false-positive detections. The training and validation subsets comprised 897 images (718 and 179, respectively), distributed using an approximate 80:20 image-level split without grouping by plant or root identity. Consequently, images from the same plant or root could potentially occur in both subsets. In contrast, the test subset was independently established through plant-level splitting, considering the experimental treatments, ensuring that all images from a given plant were exclusively assigned to the test subset. Manual annotation was performed using Roboflow (version 1.4.1), with individual nodules delineated using circular regions of interest to exclude surrounding root tissue. 
+Model development and training were conducted in Google Colab using Python (version 3.13.18) and the Ultralytics framework (version 8.4.251). YOLOv8n, YOLO11n, and YOLO26n were trained for 80 epochs using the same predefined hyperparameter configuration (Table 2) and AdamW optimizer. Training and validation loss curves were monitored to assess convergence and potential overfitting. No systematic hyperparameter search or architecture-specific optimization was performed, allowing the three architectures to be compared under standardized training conditions.
+
+
+### Table 2. Training configuration of the YOLOv8, YOLO11n, and YOLO26n models.
+
+<img width="1424" height="801" alt="image" src="https://github.com/user-attachments/assets/ac19e493-d016-4579-916e-289929b8c5af" />
+
+Table 3 provides a comparative overview of the YOLOv8n, YOLO11n, and YOLO26 architectures in terms of input image size, network depth (number of layers), number of parameters, and computational complexity (GFLOPs). These metrics characterize the structural complexity and computational requirements of each model, providing a basis for assessing their relative efficiency and suitability for image-based root nodule detection.
+
+### Table 3. Computational complexity of the YOLOv8n, YOLO11n, and YOLO26 models.
+
+<img width="1424" height="269" alt="image" src="https://github.com/user-attachments/assets/60777db7-5429-484b-bc5b-d0a79f01427a" />
+
+The comparative performance of the evaluated architectures was assessed using the validation dataset. The analysis included metrics related to detection accuracy, computational efficiency, and inference performance, allowing a comprehensive assessment of YOLOv8n, YOLO11n, and YOLO26n for root nodule identification in the ICA Quimbaya hybrid variety.
+
+### Table 4. YOLOv8n, YOLO11n, and YOLO26n performance on the validation set.
+
+<img width="1422" height="278" alt="image" src="https://github.com/user-attachments/assets/c88f5169-e302-4f33-8d86-cd18d49bc934" />
+
+The models’ inferences presented in Figure 2 provide a qualitative comparison of the evaluated detection performance under varying visual conditions. They illustrate how well the models identify root nodules across images that differ in object density, spatial distribution, morphology, and background complexity. Qualitative inspection of these examples indicates that the proposed architecture maintains consistent localization of densely clustered nodules, whereas baseline detectors tend to merge adjacent instances or miss smaller nodules located near the root periphery.
+
+<img width="1308" height="608" alt="image" src="https://github.com/user-attachments/assets/095c4a64-5461-478d-9182-8d86ab4dc6d0" />
+
+### Figure 6. Inference results obtained using images from the validation set for (A) YOLOv8n. (B) YOLO11n and (C) YOLO26n Models.
+
+
 
 
 
